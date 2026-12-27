@@ -28,3 +28,5 @@ th { color:var(--muted); font-weight:500; }
 #error { color:#ff9d8f; }
 #error:empty { display:none; }
 @media (max-width:700px) { body { display:block; } nav { width:auto; display:flex; overflow-x:auto; white-space:nowrap; } nav .brand { margin:0; } .page { padding:12px; } }
+#graph { height:70vh; border:1px solid var(--line); padding:0; }
+.__________cytoscape_container { position:relative; }

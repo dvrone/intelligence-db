@@ -6,6 +6,7 @@
 <title>{% block title %}SSS-DB{% endblock %}</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
 <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% block head %}{% endblock %}
 </head>
 <body>
 <nav>
@@ -14,6 +15,7 @@
   {% for slug, p in PAGES.items() %}
   <a href="/r/{{ slug }}" {% if resource==slug %}aria-current="page"{% endif %}>{{ p[0] }}</a>
   {% endfor %}
+  <a href="/graph" {% if request.path=='/graph' %}aria-current="page"{% endif %}>Graph</a>
 </nav>
 <div class="page">
   <form class="search" action="/search" role="search">

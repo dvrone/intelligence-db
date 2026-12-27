@@ -9,8 +9,11 @@
   {% for f in info[3].split() %}
   {% set v = row[f] if row and row[f] is not none else '' %}
   {% set lock = row and resource=='observations' and f in LOCKED %}
-  <label>{{ f|replace('_',' ')|capitalize }}
-    {% if f in CHOICES %}<select name="{{ f }}" {% if lock %}disabled{% endif %}>
+  <label>{{ {'source_entity_id':'From','target_entity_id':'To','is_directed':'Direction'}.get(f, f|replace('_',' ')|capitalize) }}
+    {% if f.endswith('_entity_id') %}<select name="{{ f }}" data-number required><option value="">Choose a record</option>
+      {% for id, n in names.items() if not n[2] or v==id %}<option value="{{ id }}" {% if v==id %}selected{% endif %}>{{ n[0] }} ({{ n[1]|replace('_',' ') }})</option>{% endfor %}</select>
+    {% elif f=='is_directed' %}<select name="{{ f }}" data-number><option value="1">One way (from → to)</option><option value="0" {% if v==0 %}selected{% endif %}>Mutual</option></select>
+    {% elif f in CHOICES %}<select name="{{ f }}" {% if lock %}disabled{% endif %}>
       {% if f not in ['status','assertion_type','verification_status'] %}<option value="">Not set</option>{% endif %}
       {% for o in CHOICES[f].split() %}<option value="{{ o }}" {% if v==o %}selected{% endif %}>{{ o|replace('_',' ') }}</option>{% endfor %}</select>
     {% elif f in LONG %}<textarea name="{{ f }}" rows="3" {% if lock %}disabled{% endif %}>{{ v }}</textarea>
@@ -31,6 +34,8 @@
   </form>
   {% endfor %}
   {% if entity %}
+  <h2>Connections</h2>
+  <p><a href="/graph?entity={{ row.id }}">Show in graph</a></p>
   <h2>Aliases</h2>
   <ul>{% for a in aliases %}<li>{{ a.alias }}</li>{% else %}<li>None recorded.</li>{% endfor %}</ul>
   <form class="inline" data-url="/api/aliases" data-method="POST">

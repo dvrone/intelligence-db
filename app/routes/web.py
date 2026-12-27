@@ -1,6 +1,7 @@
 from flask import Blueprint, abort, render_template, request
 
 from ..db import get_db
+from ..repositories import graph
 from ..repositories import records as repo
 from ..services import search
 from .api import present
@@ -52,6 +53,13 @@ PAGES = {
         "title assertion_type verification_status observed_at",
         "title content observation_type assertion_type confidence_level verification_status observed_at notes",
     ),
+    "connections": (
+        "Connections",
+        "connection",
+        "source_entity_id relationship_type target_entity_id verification_status",
+        "source_entity_id relationship_type target_entity_id is_directed confidence_level "
+        "verification_status valid_from valid_to description",
+    ),
 }
 CHOICES = {
     "status": "open on_hold closed archived",
@@ -74,6 +82,7 @@ LOCKED = {
 EXTRAS = {
     "cases": ["entities", "observations", "sources"],
     "observations": ["sources", "entities"],
+    "connections": ["sources"],
 }
 
 
@@ -126,6 +135,11 @@ def index(resource):
     info = page(resource)
     number = max(request.args.get("page", 1, int), 1)
     rows = repo.list_(resource, 51, (number - 1) * 50)
+    if resource == "connections":
+        names = graph.labels()
+        for r in rows:
+            r["source_entity_id"] = names[r["source_entity_id"]][0]
+            r["target_entity_id"] = names[r["target_entity_id"]][0]
     return render_template(
         "list.html",
         resource=resource,
@@ -139,7 +153,11 @@ def index(resource):
 @web.get("/r/<resource>/new")
 def new(resource):
     return render_template(
-        "record.html", resource=resource, info=page(resource), row=None
+        "record.html",
+        resource=resource,
+        info=page(resource),
+        row=None,
+        names=graph.labels() if resource == "connections" else {},
     )
 
 
@@ -168,5 +186,16 @@ def show(resource, rid):
         links=links,
         aliases=aliases,
         identifiers=identifiers,
+        names=graph.labels(),
         entity=resource in repo.ENTITIES,
     )
+
+
+@web.get("/graph")
+def graph_page():
+    return render_template("graph.html", focus=request.args.get("entity", type=int))
+
+
+@web.get("/graph.json")
+def graph_data():
+    return graph.data(request.args.get("entity", type=int))

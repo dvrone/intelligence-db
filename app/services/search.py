@@ -8,6 +8,7 @@ SLUG = {
     "sources": "sources",
     "observations": "observations",
     "cases": "cases",
+    "connections": "connections",
 }
 
 

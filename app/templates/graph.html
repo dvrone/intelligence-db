@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block head %}
+<script src="{{ url_for('static', filename='vendor/cytoscape.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/graph.js') }}" defer></script>
+{% endblock %}
+{% block body %}
+<header><h1>Relationship graph</h1><a class="button" href="/r/connections/new">Add connection</a></header>
+<p>A connection records a documented link. It does not imply wrongdoing. Solid lines are confirmed; dashed lines are not.
+{% if focus %}<a href="/graph">Show all connections</a>{% endif %}</p>
+<div id="graph" data-url="/graph.json{% if focus %}?entity={{ focus }}{% endif %}"></div>
+{% endblock %}
