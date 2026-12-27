@@ -2,7 +2,7 @@ from flask import Blueprint, abort, jsonify, request
 
 from ..db import transaction
 from ..repositories import records as repo
-from ..services import audit
+from ..services import audit, importer
 
 api = Blueprint("api", __name__)
 
@@ -12,6 +12,12 @@ def present(resource, row):
     if resource == "identifiers" and row["is_sensitive"]:
         row.update(value="••••", normalized_value="••••")
     return row
+
+
+@api.post("/import")
+def import_file():
+    dry_run = request.args.get("dry_run") == "1"
+    return jsonify(counts=importer.run(request.get_json(), dry_run))
 
 
 @api.get("/<resource>")

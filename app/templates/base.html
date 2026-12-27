@@ -22,6 +22,7 @@
   <a href="/r/{{ slug }}" {% if resource==slug %}aria-current="page"{% endif %}>{{ p[0] }}</a>
   {% endfor %}
   <a href="/graph" {% if request.path=='/graph' %}aria-current="page"{% endif %}>Graph</a>
+  <a href="/import" {% if request.path=='/import' %}aria-current="page"{% endif %}>Import</a>
   <form data-url="/logout" data-method="POST" data-go="/login"><button>Lock</button></form>
   </div>
 </nav>

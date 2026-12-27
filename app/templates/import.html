@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block head %}<script src="{{ url_for('static', filename='js/import.js') }}" defer></script>{% endblock %}
+{% block body %}
+<h1>Import records</h1>
+<p>Choose a JSON file up to 1 MB. It is checked first; if any item is wrong, nothing is saved.
+Every item becomes a new record, so importing a file twice creates duplicates.
+<a href="{{ url_for('static', filename='import-example.json') }}" download>Download an example file</a></p>
+<div class="inline">
+  <input type="file" id="file" accept=".json,application/json" aria-label="JSON file">
+  <button id="check">Check file</button>
+  <button id="save" disabled>Import</button>
+</div>
+<p id="result" role="status"></p>
+{% endblock %}

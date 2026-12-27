@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {"ref": "s1", "title": "Fictional company register extract", "source_type": "public_document", "publisher": "Example Registry", "publication_date": "2026-03", "reliability_rating": "B"},
+    {"ref": "s2", "title": "Fictional news report", "source_type": "news_article", "url": "https://example.org/news/1", "publication_date": "2026-05-14", "reliability_rating": "C"}
+  ],
+  "persons": [
+    {"ref": "p1", "first_name": "Alex", "last_name": "Sample", "birth_date": "1985", "country": "Exampleland",
+     "aliases": [{"alias": "asample", "alias_type": "online"}],
+     "identifiers": [{"identifier_type": "email", "value": "alex@example.org"}]},
+    {"ref": "p2", "last_name": "Placeholder"},
+    {"ref": "p3", "description": "Unidentified individual", "approx_age_min": 30, "approx_age_max": 40, "age_as_of": "2026"}
+  ],
+  "organizations": [
+    {"ref": "o1", "name": "Demo Trading Ltd", "organization_type": "company", "registration_number": "TEST-0001", "website": "https://example.com"}
+  ],
+  "locations": [
+    {"ref": "l1", "name": "Demo Office", "location_type": "office", "city": "Sampletown", "country": "Exampleland"}
+  ],
+  "digital-accounts": [
+    {"ref": "d1", "platform": "ExampleNet", "username": "demo_user_42"}
+  ],
+  "observations": [
+    {"ref": "b1", "title": "Listed as director", "content": "The register extract lists Alex Sample as a director of Demo Trading Ltd.",
+     "assertion_type": "reported_claim", "confidence_level": "high", "observed_at": "2026-03", "sources": ["s1"], "entities": ["p1", "o1"]},
+    {"ref": "b2", "title": "Reported link to account", "content": "A news report suggests Alex Sample uses the account demo_user_42.",
+     "assertion_type": "allegation", "confidence_level": "low", "sources": ["s2"], "entities": ["p1", "d1"]}
+  ],
+  "connections": [
+    {"ref": "c1", "from": "p1", "to": "o1", "relationship_type": "director of", "confidence_level": "high", "sources": ["s1"]},
+    {"ref": "c2", "from": "o1", "to": "l1", "relationship_type": "registered at", "sources": ["s1"]},
+    {"ref": "c3", "from": "p1", "to": "d1", "relationship_type": "alleged user of", "confidence_level": "low", "sources": ["s2"]},
+    {"ref": "c4", "from": "p2", "to": "o1", "relationship_type": "mentioned alongside", "is_directed": 0}
+  ],
+  "cases": [
+    {"title": "Demo case: Demo Trading", "category": "training", "priority": "low",
+     "entities": ["p1", "p2", "p3", "o1", "l1", "d1"], "observations": ["b1", "b2"], "sources": ["s1", "s2"], "connections": ["c1", "c2", "c3", "c4"]}
+  ]
+}

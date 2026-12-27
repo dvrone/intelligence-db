@@ -1,0 +1,10 @@
+{
+  "sources": [{"ref": "s1", "title": "Example article", "source_type": "news_article", "url": "https://example.org/a"}],
+  "persons": [{"ref": "p1", "last_name": "Example", "aliases": [{"alias": "sample"}],
+               "identifiers": [{"identifier_type": "email", "value": "person@example.org"}]}],
+  "organizations": [{"ref": "o1", "name": "Example Ltd"}],
+  "observations": [{"ref": "b1", "content": "The article names this person as a director.",
+                    "assertion_type": "reported_claim", "sources": ["s1"], "entities": ["p1", "o1"]}],
+  "connections": [{"ref": "c1", "from": "p1", "to": "o1", "relationship_type": "director of", "sources": ["s1"]}],
+  "cases": [{"title": "Example case", "entities": ["p1", "o1"], "observations": ["b1"], "connections": ["c1"]}]
+}

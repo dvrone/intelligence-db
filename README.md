@@ -11,6 +11,7 @@ This is an independent project. It is not an official government system.
 - Cases that link entities, observations and sources
 - Connections between records, with a relationship graph
 - Full-text search with partial matching
+- JSON import with a check before saving (see the example file on the Import page)
 - Passphrase lock with a recovery key and 15-minute idle timeout
 - Append-only, hash-chained audit log
 - Light and dark themes, responsive layout

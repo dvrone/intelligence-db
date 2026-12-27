@@ -191,6 +191,11 @@ def show(resource, rid):
     )
 
 
+@web.get("/import")
+def import_page():
+    return render_template("import.html")
+
+
 @web.get("/graph")
 def graph_page():
     return render_template("graph.html", focus=request.args.get("entity", type=int))

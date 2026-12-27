@@ -23,6 +23,9 @@ def get_db():
 def transaction():
     """One write transaction, so a change and its audit entry succeed together."""
     con = get_db()
+    if con.in_transaction:  # join the outer transaction
+        yield con
+        return
     con.execute("BEGIN IMMEDIATE")
     try:
         yield con
