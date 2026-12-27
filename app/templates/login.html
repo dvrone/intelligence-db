@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unlock SSS-DB</title>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
 <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </head>
 <body>
-<div class="page">
-  <h1>SSS-DB is locked</h1>
+<div class="page locked">
+  <header><h1>SSS-DB is locked</h1><button id="theme" type="button">Theme</button></header>
   {% if ready %}
   <form class="inline" data-url="/login" data-method="POST" data-go="/">
     <input type="password" name="passphrase" required autofocus autocomplete="current-password" aria-label="Passphrase" placeholder="Passphrase">

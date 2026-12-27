@@ -4,19 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}SSS-DB{% endblock %}</title>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
 <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 {% block head %}{% endblock %}
 </head>
 <body>
 <nav>
-  <a class="brand" href="/">SSS-DB</a>
+  <div class="bar">
+    <a class="brand" href="/">SSS-DB</a>
+    <button id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  </div>
+  <div class="links" id="links">
   <a href="/" {% if request.path=='/' %}aria-current="page"{% endif %}>Dashboard</a>
   {% for slug, p in PAGES.items() %}
   <a href="/r/{{ slug }}" {% if resource==slug %}aria-current="page"{% endif %}>{{ p[0] }}</a>
   {% endfor %}
   <a href="/graph" {% if request.path=='/graph' %}aria-current="page"{% endif %}>Graph</a>
   <form data-url="/logout" data-method="POST" data-go="/login"><button>Lock</button></form>
+  </div>
 </nav>
 <div class="page">
   <form class="search" action="/search" role="search">

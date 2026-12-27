@@ -5,8 +5,8 @@
 <div class="scroll"><table id="records">
   <thead><tr><th>ID</th>{% for c in info[2].split() %}<th>{{ c|replace('_',' ')|capitalize }}</th>{% endfor %}</tr></thead>
   <tbody>
-  {% for r in rows %}<tr><td class="mono"><a href="/r/{{ resource }}/{{ r.id }}">{{ '%06d'|format(r.id) }}</a></td>
-    {% for c in info[2].split() %}<td>{{ r[c] if r[c] is not none else '—' }}</td>{% endfor %}</tr>
+  {% for r in rows %}<tr><td class="mono" data-label="ID"><a href="/r/{{ resource }}/{{ r.id }}">{{ '%06d'|format(r.id) }}</a></td>
+    {% for c in info[2].split() %}<td data-label="{{ c|replace('_',' ')|replace(' entity id','')|capitalize }}">{{ r[c] if r[c] is not none else '—' }}</td>{% endfor %}</tr>
   {% else %}<tr><td colspan="9">No records yet. Add the first {{ info[1] }}.</td></tr>{% endfor %}
   </tbody>
 </table></div>
