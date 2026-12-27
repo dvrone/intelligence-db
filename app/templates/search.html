@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Search results</h1>
+<div class="scroll"><table>
+  {% for slug, rid, text in results %}<tr><td>{{ PAGES[slug][1]|capitalize }}</td><td class="mono"><a href="/r/{{ slug }}/{{ rid }}">{{ '%06d'|format(rid) }}</a></td><td>{{ text }}</td></tr>
+  {% else %}<tr><td>{{ 'No matches. Try a shorter part of the word.' if q else 'Type something to search.' }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

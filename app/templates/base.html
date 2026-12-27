@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}SSS-DB{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">SSS-DB</a>
+  <a href="/" {% if request.path=='/' %}aria-current="page"{% endif %}>Dashboard</a>
+  {% for slug, p in PAGES.items() %}
+  <a href="/r/{{ slug }}" {% if resource==slug %}aria-current="page"{% endif %}>{{ p[0] }}</a>
+  {% endfor %}
+</nav>
+<div class="page">
+  <form class="search" action="/search" role="search">
+    <input name="q" value="{{ q or '' }}" placeholder="Search names, identifiers, sources, cases  ( / )" aria-label="Search">
+    <select name="type" aria-label="Record type">
+      <option value="">All types</option>
+      {% for slug, p in PAGES.items() %}<option value="{{ slug }}" {% if kind==slug %}selected{% endif %}>{{ p[0] }}</option>{% endfor %}
+    </select>
+    <button>Search</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <main>{% block body %}{% endblock %}</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block body %}
+<header>
+  <h1>{% if row %}{{ info[1]|capitalize }} <span class="mono">{{ row.case_number or '%06d'|format(row.id) }}</span>{% else %}Add {{ info[1] }}{% endif %}</h1>
+  {% if row and entity and not row.archived_at %}<button data-post="/api/{{ resource }}/{{ row.id }}/archive">Archive</button>{% endif %}
+</header>
+{% if row and row.archived_at %}<p>Archived {{ row.archived_at[:10] }}</p>{% endif %}
+<form class="sheet" data-url="/api/{{ resource }}{% if row %}/{{ row.id }}{% endif %}" data-method="{{ 'PATCH' if row else 'POST' }}" {% if not row %}data-go="/r/{{ resource }}/"{% endif %}>
+  {% for f in info[3].split() %}
+  {% set v = row[f] if row and row[f] is not none else '' %}
+  {% set lock = row and resource=='observations' and f in LOCKED %}
+  <label>{{ f|replace('_',' ')|capitalize }}
+    {% if f in CHOICES %}<select name="{{ f }}" {% if lock %}disabled{% endif %}>
+      {% if f not in ['status','assertion_type','verification_status'] %}<option value="">Not set</option>{% endif %}
+      {% for o in CHOICES[f].split() %}<option value="{{ o }}" {% if v==o %}selected{% endif %}>{{ o|replace('_',' ') }}</option>{% endfor %}</select>
+    {% elif f in LONG %}<textarea name="{{ f }}" rows="3" {% if lock %}disabled{% endif %}>{{ v }}</textarea>
+    {% else %}<input name="{{ f }}" value="{{ v }}" {% if f in NUMBERS %}type="number" step="any"{% endif %} {% if f.endswith('date') or f in ['observed_at','age_as_of'] %}placeholder="YYYY, YYYY-MM or YYYY-MM-DD"{% endif %} {% if lock %}disabled{% endif %}>{% endif %}
+  </label>
+  {% endfor %}
+  <button>{{ 'Save changes' if row else 'Add ' ~ info[1] }}</button>
+</form>
+
+{% if row %}
+  {% for child, items in links.items() %}
+  <h2>Linked {{ child }}</h2>
+  <ul>{% for l in items %}{% set key = {'entities':'entity_id','observations':'observation_id','sources':'source_id'}[child] %}
+    <li class="mono">ID {{ l[key] }} {{ l.stance or l.role or '' }}</li>{% else %}<li>None linked.</li>{% endfor %}</ul>
+  <form class="inline" data-url="/api/{{ resource }}/{{ row.id }}/{{ child }}" data-method="POST">
+    <input type="number" required name="{{ {'entities':'entity_id','observations':'observation_id','sources':'source_id'}[child] }}" placeholder="Record ID" aria-label="Record ID">
+    <button>Link</button>
+  </form>
+  {% endfor %}
+  {% if entity %}
+  <h2>Aliases</h2>
+  <ul>{% for a in aliases %}<li>{{ a.alias }}</li>{% else %}<li>None recorded.</li>{% endfor %}</ul>
+  <form class="inline" data-url="/api/aliases" data-method="POST">
+    <input type="hidden" name="entity_id" value="{{ row.id }}" data-number>
+    <input name="alias" required placeholder="Alias" aria-label="Alias"><button>Add alias</button>
+  </form>
+  <h2>Identifiers</h2>
+  <ul>{% for i in identifiers %}<li class="mono">{{ i.identifier_type }}: {{ i.value }}</li>{% else %}<li>None recorded.</li>{% endfor %}</ul>
+  <form class="inline" data-url="/api/identifiers" data-method="POST">
+    <input type="hidden" name="entity_id" value="{{ row.id }}" data-number>
+    <select name="identifier_type" aria-label="Identifier type">{% for t in ['email','phone','social_id','domain','other'] %}<option>{{ t }}</option>{% endfor %}</select>
+    <input name="value" required placeholder="Value" aria-label="Value"><button>Add identifier</button>
+  </form>
+  {% endif %}
+{% endif %}
+{% endblock %}

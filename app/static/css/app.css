@@ -1,0 +1,30 @@
+:root { color-scheme: dark; --bg:#0d1523; --panel:#141f31; --line:#2b3a54; --text:#d8deea; --muted:#8d9bb4; --brass:#c8a75f; }
+* { box-sizing: border-box; }
+body { margin:0; display:flex; min-height:100vh; background:var(--bg); color:var(--text); font:14px/1.45 "IBM Plex Sans", Cantarell, system-ui, sans-serif; }
+nav { width:190px; flex:none; background:var(--panel); border-right:1px solid var(--line); padding:12px 0; }
+nav a { display:block; padding:6px 16px; color:var(--text); text-decoration:none; border-left:3px solid transparent; }
+nav a[aria-current] { border-color:var(--brass); background:var(--bg); }
+nav .brand { font-weight:700; font-size:17px; margin-bottom:12px; }
+.page { flex:1; min-width:0; padding:12px 24px 40px; }
+a { color:var(--brass); }
+h1 { font-size:20px; } h2 { font-size:15px; margin-top:28px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+input, select, textarea, button, .button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:2px; padding:6px 9px; }
+button, .button { cursor:pointer; border-color:var(--brass); text-decoration:none; }
+:focus-visible { outline:2px solid var(--brass); outline-offset:1px; }
+:disabled { opacity:.6; }
+.search, .inline { display:flex; flex-wrap:wrap; gap:8px; }
+.search input { flex:1; min-width:160px; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; margin-top:8px; }
+th, td { text-align:left; padding:5px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:500; }
+.mono { font-family:"IBM Plex Mono", "Source Code Pro", monospace; }
+.counts { display:flex; flex-wrap:wrap; margin:0; border-block:1px solid var(--line); }
+.counts div { padding:8px 20px 8px 0; } .counts dd { margin:0; font-size:22px; }
+.sheet { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px 16px; align-items:end; }
+.sheet label { display:flex; flex-direction:column; gap:3px; color:var(--muted); }
+.sheet button { justify-self:start; }
+#error { color:#ff9d8f; }
+#error:empty { display:none; }
+@media (max-width:700px) { body { display:block; } nav { width:auto; display:flex; overflow-x:auto; white-space:nowrap; } nav .brand { margin:0; } .page { padding:12px; } }

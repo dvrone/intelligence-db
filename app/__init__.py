@@ -7,6 +7,7 @@ from config import Config
 
 from . import db
 from .routes.api import api
+from .routes.web import web
 from .services.validation import ValidationError
 
 
@@ -16,6 +17,15 @@ def create_app(overrides=None):
     app.config.update(overrides or {})
     db.init_app(app)
     app.register_blueprint(api, url_prefix="/api")
+    app.register_blueprint(web)
+
+    @app.after_request
+    def headers(response):
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; frame-ancestors 'none'"
+        )
+        response.headers["Cache-Control"] = "no-store"
+        return response
 
     @app.before_request
     def guard():

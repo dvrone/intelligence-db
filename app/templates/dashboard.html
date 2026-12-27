@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Dashboard</h1>
+<dl class="counts">
+  {% for slug, p in PAGES.items() %}<div><dt><a href="/r/{{ slug }}">{{ p[0] }}</a></dt><dd>{{ counts[slug] }}</dd></div>{% endfor %}
+</dl>
+<h2>Open cases</h2>
+<div class="scroll"><table>
+  {% for c in open_cases %}<tr><td class="mono"><a href="/r/cases/{{ c.id }}">{{ c.case_number }}</a></td><td>{{ c.title or 'Untitled' }}</td><td>{{ c.priority or '' }}</td></tr>
+  {% else %}<tr><td>No open cases. <a href="/r/cases/new">Add a case</a></td></tr>{% endfor %}
+</table></div>
+<h2>Recent activity</h2>
+<div class="scroll"><table>
+  {% for a in activity %}<tr><td class="mono">{{ a.occurred_at[:19]|replace('T',' ') }} UTC</td><td>{{ a.action }}</td><td>{{ a.object_type }} <span class="mono">#{{ a.object_id }}</span></td></tr>
+  {% else %}<tr><td>Nothing recorded yet.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
