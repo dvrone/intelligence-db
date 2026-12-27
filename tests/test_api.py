@@ -1,11 +1,23 @@
 import pytest
+from werkzeug.security import generate_password_hash
 
 from app import create_app
+from app.db import get_db
+
+PHRASE = "correct horse battery"
 
 
 @pytest.fixture
 def c(tmp_path):
-    return create_app({"DATABASE": tmp_path / "t.db", "TESTING": True}).test_client()
+    app = create_app({"DATABASE": tmp_path / "t.db", "TESTING": True})
+    client = app.test_client()
+    with app.app_context():
+        get_db().execute(
+            "INSERT INTO users(username,password_hash,role) VALUES ('admin',?,'admin')",
+            (generate_password_hash(PHRASE),),
+        )
+    assert client.post("/login", json={"passphrase": PHRASE}).status_code == 200
+    return client
 
 
 def make(c, resource, **data):

@@ -5,7 +5,7 @@
     python -m pytest
     python run.py          # http://127.0.0.1:5000/
 
-No login yet. Any local user or process can call the API.
+Set a passphrase first: `python manage.py`. Run it again to reset it.
 
     curl -X POST http://127.0.0.1:5000/api/persons \
          -H 'Content-Type: application/json' -d '{"last_name":"Beridze"}'

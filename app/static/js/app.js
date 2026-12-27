@@ -6,7 +6,8 @@ async function send(url, method, body) {
     const res = await fetch(url, {method, headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
     const data = res.status === 204 ? null : await res.text();
     if (res.ok) return data ? JSON.parse(data) : {};
-    error.textContent = "Not saved: " + (JSON.parse(data).error || res.status);
+    if (res.status === 401 && url !== "/login") location.assign("/login");
+    error.textContent = "Not done: " + (JSON.parse(data).error || res.status);
   } catch (e) {
     error.textContent = "Not saved: the server did not respond correctly. Check that it is running.";
   }
@@ -46,6 +47,6 @@ document.getElementById("filter")?.addEventListener("input", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
     event.preventDefault();
-    document.querySelector(".search input").focus();
+    document.querySelector(".search input")?.focus();
   }
 });

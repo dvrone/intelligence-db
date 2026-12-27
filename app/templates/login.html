@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlock SSS-DB</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+<div class="page">
+  <h1>SSS-DB is locked</h1>
+  {% if ready %}
+  <form class="inline" data-url="/login" data-method="POST" data-go="/">
+    <input type="password" name="passphrase" required autofocus autocomplete="current-password" aria-label="Passphrase" placeholder="Passphrase">
+    <button>Unlock</button>
+  </form>
+  {% else %}
+  <p>No passphrase is set. Run <code>python manage.py</code> in the project folder, then reload this page.</p>
+  {% endif %}
+  <p id="error" role="alert"></p>
+</div>
+</body>
+</html>

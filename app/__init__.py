@@ -1,4 +1,6 @@
+import os
 import sqlite3
+from datetime import timedelta
 
 from flask import Flask, abort, jsonify, request
 from werkzeug.exceptions import HTTPException
@@ -7,6 +9,7 @@ from config import Config
 
 from . import db
 from .routes.api import api
+from .routes.auth import auth, require_login
 from .routes.web import web
 from .services.validation import ValidationError
 
@@ -15,7 +18,13 @@ def create_app(overrides=None):
     app = Flask(__name__)
     app.config.from_object(Config)
     app.config.update(overrides or {})
+    app.config.update(
+        SECRET_KEY=os.urandom(32),  # a restart locks the app
+        PERMANENT_SESSION_LIFETIME=timedelta(minutes=15),  # idle timeout
+        SESSION_COOKIE_SAMESITE="Strict",
+    )
     db.init_app(app)
+    app.register_blueprint(auth)
     app.register_blueprint(api, url_prefix="/api")
     app.register_blueprint(web)
 
@@ -34,6 +43,8 @@ def create_app(overrides=None):
             abort(403)
         if request.method in ("POST", "PATCH", "DELETE") and not request.is_json:
             abort(415)
+
+    app.before_request(require_login)
 
     def error(message, code):
         return jsonify(error=message), code
