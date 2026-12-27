@@ -4,6 +4,10 @@
   <h1>{% if row %}{{ info[1]|capitalize }} <span class="mono">{{ row.case_number or '%06d'|format(row.id) }}</span>{% else %}Add {{ info[1] }}{% endif %}</h1>
   {% if row and entity and not row.archived_at %}<button data-post="/api/{{ resource }}/{{ row.id }}/archive">Archive</button>{% endif %}
 </header>
+{% if row %}
+<p><a href="/export/{{ resource }}/{{ row.id }}" download>Export Markdown</a>
+{% if entity or resource=='cases' %} or <a href="/export/{{ resource }}/{{ row.id }}?sensitive=1" download>export with identifiers</a>{% endif %}</p>
+{% endif %}
 {% if row and row.archived_at %}<p>Archived {{ row.archived_at[:10] }}</p>{% endif %}
 <form class="sheet" data-url="/api/{{ resource }}{% if row %}/{{ row.id }}{% endif %}" data-method="{{ 'PATCH' if row else 'POST' }}" {% if not row %}data-go="/r/{{ resource }}/"{% endif %}>
   {% for f in info[3].split() %}

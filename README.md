@@ -12,6 +12,7 @@ This is an independent project. It is not an official government system.
 - Connections between records, with a relationship graph
 - Full-text search with partial matching
 - JSON import with a check before saving (see the example file on the Import page)
+- Markdown export of cases and records
 - Passphrase lock with a recovery key and 15-minute idle timeout
 - Append-only, hash-chained audit log
 - Light and dark themes, responsive layout

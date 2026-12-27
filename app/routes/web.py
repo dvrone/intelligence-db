@@ -1,9 +1,9 @@
 from flask import Blueprint, abort, render_template, request
 
-from ..db import get_db
+from ..db import get_db, transaction
 from ..repositories import graph
 from ..repositories import records as repo
-from ..services import search
+from ..services import audit, export, search
 from .api import present
 
 web = Blueprint("web", __name__)
@@ -194,6 +194,24 @@ def show(resource, rid):
 @web.get("/import")
 def import_page():
     return render_template("import.html")
+
+
+@web.get("/export/<resource>/<int:rid>")
+def markdown(resource, rid):
+    page(resource)
+    sensitive = request.args.get("sensitive") == "1"
+    filename, text = export.record(resource, rid, sensitive)
+    with transaction() as con:
+        audit.record(
+            con,
+            "export_sensitive" if sensitive else "export",
+            repo.table_of(resource),
+            rid,
+        )
+    return text, {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Content-Disposition": f'attachment; filename="{filename}"',
+    }
 
 
 @web.get("/graph")
