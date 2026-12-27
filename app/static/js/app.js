@@ -6,7 +6,7 @@ async function send(url, method, body) {
     const res = await fetch(url, {method, headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
     const data = res.status === 204 ? null : await res.text();
     if (res.ok) return data ? JSON.parse(data) : {};
-    if (res.status === 401 && url !== "/login") location.assign("/login");
+    if (res.status === 401 && url !== "/login" && url !== "/recover") location.assign("/login");
     error.textContent = "Not done: " + (JSON.parse(data).error || res.status);
   } catch (e) {
     error.textContent = "Not saved: the server did not respond correctly. Check that it is running.";
@@ -31,6 +31,13 @@ document.querySelectorAll("form[data-url]").forEach(form => form.addEventListene
   }
   const data = await send(form.dataset.url, form.dataset.method, body);
   if (!data) return;
+  if (form.dataset.show) {
+    const panel = document.getElementById(form.dataset.show);
+    panel.querySelector("strong").textContent = data.recovery_key;
+    panel.hidden = false;
+    form.hidden = true;
+    return;
+  }
   if (form.dataset.go) location.assign(form.dataset.go + data.id);
   else location.reload();
 }));

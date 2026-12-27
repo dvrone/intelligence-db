@@ -16,6 +16,20 @@
     <input type="password" name="passphrase" required autofocus autocomplete="current-password" aria-label="Passphrase" placeholder="Passphrase">
     <button>Unlock</button>
   </form>
+  <details>
+    <summary>Forgot your passphrase?</summary>
+    <form class="sheet" data-url="/recover" data-method="POST" data-show="newkey">
+      <label>Recovery key <input name="recovery_key" required autocomplete="off" spellcheck="false"></label>
+      <label>New passphrase <input type="password" name="passphrase" required minlength="12" autocomplete="new-password"></label>
+      <label>Repeat it <input type="password" name="confirm" required minlength="12" autocomplete="new-password"></label>
+      <button>Reset passphrase</button>
+    </form>
+    <div id="newkey" hidden>
+      <p>Passphrase changed. Your old recovery key no longer works. Write down this new one; it is shown only once.</p>
+      <p class="mono"><strong></strong></p>
+      <p><a href="/login">I saved it, continue to unlock</a></p>
+    </div>
+  </details>
   {% else %}
   <p>No passphrase is set. Run <code>python manage.py</code> in the project folder, then reload this page.</p>
   {% endif %}
